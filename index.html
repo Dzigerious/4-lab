@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Графічний редактор — Лабораторна №4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">GE</div>
+  <div>
+    <h1>Graphic Editor</h1>
+    <p>Canvas + SVG — Лабораторна робота №4</p>
+  </div>
+  <div class="header-badge">HTML / CSS / JS</div>
+</header>
+
+<div class="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <!-- Mode -->
+    <div>
+      <div class="section-title">Режим</div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btnRaster" onclick="setMode('raster')">Raster</button>
+        <button class="mode-btn"        id="btnVector" onclick="setMode('vector')">Vector</button>
+      </div>
+    </div>
+
+    <!-- Color -->
+    <div>
+      <div class="section-title">Колір</div>
+      <div class="color-row">
+        <span class="color-label">Колір</span>
+        <input type="color" id="colorPicker" value="#2c7ef8" oninput="updateColor()">
+        <div class="color-preview" id="colorPreview" style="background:#2c7ef8;"></div>
+      </div>
+    </div>
+
+    <!-- Raster tools -->
+    <div id="rasterTools">
+      <div class="section-title">Інструменти растра</div>
+      <div class="slider-row">
+        <div class="slider-info">
+          <span class="color-label">Товщина</span>
+          <span class="slider-val" id="sizeVal">6</span>
+        </div>
+        <input type="range" id="brushSize" min="1" max="40" value="6"
+               oninput="document.getElementById('sizeVal').textContent=this.value">
+      </div>
+      <div class="tool-row" style="margin-top:10px;">
+        <button class="tool-btn active" id="btnBrush"  onclick="setTool('brush')">✏️ Brush</button>
+        <button class="tool-btn"        id="btnEraser" onclick="setTool('eraser')">🧹 Eraser</button>
+      </div>
+      <div class="tool-row" style="margin-top:8px;">
+        <button class="tool-btn" id="btnMagic" onclick="setTool('magic')">✨ Magic</button>
+      </div>
+      <div class="tool-row" style="margin-top:8px;">
+        <button class="tool-btn danger"  onclick="clearRaster()">🗑 Clear</button>
+        <button class="tool-btn success" onclick="savePNG()">💾 PNG</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Vector tools -->
+    <div id="vectorTools">
+      <div class="section-title">Векторні фігури</div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Click — виділення, drag — переміщення</p>
+      <div class="tool-row">
+        <button class="tool-btn" onclick="addShape('rect')">＋ Rect</button>
+        <button class="tool-btn" onclick="addShape('circle')">＋ Circle</button>
+      </div>
+      <div class="tool-row" style="margin-top:8px;">
+        <button class="tool-btn danger" onclick="deleteSelected()">✕ Delete</button>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="section-title">Фігури</div>
+        <div class="shape-list" id="shapeList"></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── CANVAS AREA ── -->
+  <div class="canvas-wrap">
+    <div class="canvas-topbar">
+      <div class="mode-indicator" id="modeIndicator">Active: Raster</div>
+      <div class="status-text" id="statusText">Готово</div>
+    </div>
+    <div class="canvas-container" id="canvasContainer">
+      <canvas id="rasterCanvas"></canvas>
+      <svg id="vectorSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
